@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Final Stand - Enter Results</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/component.css">
+</head>
+<body>
+
+  <div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar__logo">
+        <span>FINAL</span> <span>STAND</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="../index.html" class="nav-item active">
+          <span class="nav-icon"><i class="fa-solid fa-table-columns"></i></span> Overview
+        </a>
+        <a href="../pages/fixtures.html" class="nav-item">
+          <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span> Fixtures
+        </a>
+        <a href="../pages/seasons.html" class="nav-item">
+          <span class="nav-icon"><i class="fa-solid fa-trophy"></i></span> Seasons
+        </a>
+        <a href="../pages/results.html" class="nav-item">
+          <span class="nav-icon"><i class="fa-solid fa-clipboard-list"></i></span> Results
+        </a>
+        <a href="../pages/users.html" class="nav-item">
+          <span class="nav-icon"><i class="fa-solid fa-users"></i></span> Users
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- TOP BAR -->
+      <div class="topbar">
+        <h2 class="topbar__title">Welcome to Final Stand</h2>
+        <div class="topbar__right">
+          <span class="badge badge--active">Active</span>
+          <div class="topbar__user">
+            <i class="fa-solid fa-circle-user"></i>
+            <span>John Doe</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT AREA -->
+      <div class="content-area">
+
+        <!-- PAGE TITLE -->
+        <h1 class="page-title" style="margin-bottom: 24px;">Match Results</h1>
+
+        <!-- STATS CARDS -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-card__label">Total Players Joined</span>
+            <span class="stat-card__value">12,038</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__label">Active Survivors</span>
+            <span class="stat-card__value">12,038</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__label">Eliminated Survivors</span>
+            <span class="stat-card__value">12,038</span>
+          </div>
+        </div>
+
+        <!-- FORM -->
+        <div class="form-grid">
+
+          <!-- Season Name -->
+          <div class="form-group">
+            <label class="form-label">Season Name</label>
+            <div class="form-select-wrapper">
+              <select class="form-select">
+                <option value="" disabled selected>EPL 2025/26</option>
+                <option>EPL 2025/26</option>
+                <option>EPL 2026/27</option>
+                <option>La Liga 2025/26</option>
+              </select>
+              <i class="fa-solid fa-chevron-down form-select__icon"></i>
+            </div>
+          </div>
+
+          <!-- Week -->
+          <div class="form-group">
+            <label class="form-label">Week</label>
+            <div class="form-select-wrapper">
+              <select class="form-select">
+                <option value="" disabled selected>1</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+              </select>
+              <i class="fa-solid fa-chevron-down form-select__icon"></i>
+            </div>
+          </div>
+
+          <!-- Results Table -->
+          <div class="form-group">
+            <div class="fixtures-upload-table">
+              <table class="fixtures-table">
+                <thead>
+                  <tr>
+                    <th class="gold-header">Fixture</th>
+                    <th class="gold-header">Kick Off</th>
+                    <th class="gold-header">Results</th>
+                    <th class="gold-header">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Arsenal vs Wolves</td>
+                    <td>15:00</td>
+                    <td>
+                      <div class="form-select-wrapper">
+                        <select class="form-select form-select--result" onchange="handleChange(this)">
+                          <option value="" disabled selected>Select</option>
+                          <option>Arsenal Win</option>
+                          <option>Wolves Win</option>
+                          <option>Draw</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down form-select__icon"></i>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-select-wrapper">
+                        <select class="form-select form-select--status" onchange="handleChange(this)">
+                          <option>Pending</option>
+                          <option>Completed</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down form-select__icon"></i>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Wolves vs Mancity</td>
+                    <td>15:00</td>
+                    <td>
+                      <div class="form-select-wrapper">
+                        <select class="form-select form-select--result" onchange="handleChange(this)">
+                          <option value="" disabled selected>Select</option>
+                          <option>Wolves Win</option>
+                          <option>Mancity Win</option>
+                          <option>Draw</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down form-select__icon"></i>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-select-wrapper">
+                        <select class="form-select form-select--status" onchange="handleChange(this)">
+                          <option>Pending</option>
+                          <option>Completed</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down form-select__icon"></i>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Man City vs Man U</td>
+                    <td>15:00</td>
+                    <td>
+                      <div class="form-select-wrapper">
+                        <select class="form-select form-select--result" onchange="handleChange(this)">
+                          <option value="" disabled selected>Select</option>
+                          <option>Man City Win</option>
+                          <option>Man U Win</option>
+                          <option>Draw</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down form-select__icon"></i>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-select-wrapper">
+                        <select class="form-select form-select--status" onchange="handleChange(this)">
+                          <option>Pending</option>
+                          <option>Completed</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down form-select__icon"></i>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- FORM FOOTER -->
+        <div class="form-footer">
+          <button class="btn btn--green btn--wide" onclick="showSuccess()">Save Results</button>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal modal--success">
+      <i class="fa-solid fa-check success-icon"></i>
+      <p class="success-message">Results Saved Successfully</p>
+      <button class="btn btn--gold" onclick="goBack()">Go Back</button>
+    </div>
+  </div>
+
+  <script>
+    function handleChange(select) {
+      select.style.backgroundColor = '#ffffff';
+    }
+
+    function showSuccess() {
+      document.getElementById('successModal').classList.add('active');
+    }
+
+    function goBack() {
+      document.getElementById('successModal').classList.remove('active');
+      window.location.href = '../index.html';
+    }
+  </script>
+
+</body>
+</html>

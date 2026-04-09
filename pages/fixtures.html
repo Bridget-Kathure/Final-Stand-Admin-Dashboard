@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Final Stand - Fixtures</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/component.css">
+</head>
+<body>
+
+  <div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar__logo">
+        <span>FINAL</span> <span>STAND</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="../index.html" class="nav-item">
+          <span class="nav-icon"><i class="fa-solid fa-table-columns"></i></span> Overview
+        </a>
+        <a href="../pages/fixtures.html" class="nav-item active">
+          <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span> Fixtures
+        </a>
+        <a href="../pages/seasons.html" class="nav-item">
+          <span class="nav-icon"><i class="fa-solid fa-trophy"></i></span> Seasons
+        </a>
+        <a href="../pages/results.html" class="nav-item">
+          <span class="nav-icon"><i class="fa-solid fa-clipboard-list"></i></span> Results
+        </a>
+        <a href="../pages/users.html" class="nav-item">
+          <span class="nav-icon"><i class="fa-solid fa-users"></i></span> Users
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- TOP BAR — same as index.html -->
+      <div class="topbar">
+        <h2 class="topbar__title">Welcome to Final Stand</h2>
+        <div class="topbar__right">
+          <span class="badge badge--active">Active</span>
+          <div class="topbar__user">
+            <i class="fa-solid fa-circle-user"></i>
+            <span>John Doe</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE CONTENT -->
+      <div class="content-area">
+
+        <!-- SEASON HEADER -->
+<div class="season-header">
+  <div class="season-header__left">
+    <i class="fa-solid fa-trophy"></i>
+    <div>
+      <h2 class="season-header__title">EPL 2025/26</h2>
+      <span class="season-header__week">Week 1</span>
+    </div>
+  </div>
+  <button class="btn btn--gold">
+    <i class="fa-solid fa-plus"></i> Add Fixture
+  </button>
+
+  
+</div>
+
+
+<!-- STATS CARDS -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <span class="stat-card__label">Total Players Joined</span>
+    <span class="stat-card__value">12,038</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-card__label">Active Survivors</span>
+    <span class="stat-card__value">12,038</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-card__label">Eliminated Survivors</span>
+    <span class="stat-card__value">12,038</span>
+  </div>
+</div>
+
+
+<!-- FIXTURES TABLE -->
+<div class="fixtures-section">
+  <table class="fixtures-table">
+    <thead>
+      <tr>
+        <th>Fixture</th>
+        <th>Kick Off</th>
+        <th>Result</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="fixture-team">
+          <img src="../images/arsenal.png" alt="Arsenal" class="team-logo">
+          Arsenal vs Wolves
+        </td>
+        <td>15:00</td>
+        <td><span class="result-dash">—</span></td>
+        <td>
+          <button class="status-btn upcoming" onclick="toggleStatus(this)">
+            Upcoming <i class="fa-solid fa-chevron-down"></i>
+          </button>
+        </td>
+        <td class="actions">
+          <button class="action-btn edit"><i class="fa-solid fa-pen"></i></button>
+          <button class="action-btn delete"><i class="fa-solid fa-trash"></i></button>
+        </td>
+      </tr>
+      <tr>
+        <td class="fixture-team">
+          <img src="../images/wolves.png" alt="Wolves" class="team-logo">
+          Wolves vs Mancity
+        </td>
+        <td>15:00</td>
+        <td><span class="result-dash">—</span></td>
+        <td>
+          <button class="status-btn upcoming" onclick="toggleStatus(this)">
+            Upcoming <i class="fa-solid fa-chevron-down"></i>
+          </button>
+        </td>
+        <td class="actions">
+          <button class="action-btn edit"><i class="fa-solid fa-pen"></i></button>
+          <button class="action-btn delete"><i class="fa-solid fa-trash"></i></button>
+        </td>
+      </tr>
+      <tr>
+        <td class="fixture-team">
+          <img src="../images/mancity.png" alt="Man City" class="team-logo">
+          Man City vs Man U
+        </td>
+        <td>15:00</td>
+        <td><span class="result-dash">—</span></td>
+        <td>
+          <button class="status-btn upcoming" onclick="toggleStatus(this)">
+            Upcoming <i class="fa-solid fa-chevron-down"></i>
+          </button>
+        </td>
+        <td class="actions">
+          <button class="action-btn edit"><i class="fa-solid fa-pen"></i></button>
+          <button class="action-btn delete"><i class="fa-solid fa-trash"></i></button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- WEEK 1 CONTROL -->
+<div class="week-control">
+  <h3 class="week-control__title">Week 1 Control</h3>
+
+  <ul class="week-control__list">
+    <li class="week-control__item">
+      <i class="fa-solid fa-check week-control__icon"></i>
+      <span>Fixtures Uploaded</span>
+    </li>
+    <li class="week-control__item">
+      <i class="fa-solid fa-check week-control__icon"></i>
+      <span>Pick Status</span>
+      <span class="badge badge--open">Open</span>
+    </li>
+    <li class="week-control__item">
+      <i class="fa-solid fa-check week-control__icon"></i>
+      <span>Pick Lock Timer</span>
+      <span class="timer" id="countdown">02:14:13</span>
+    </li>
+  </ul>
+</div>
+
+<!-- ENTER MATCH RESULTS BUTTON -->
+<div class="match-results-footer">
+  <button class="btn btn--green btn--wide">Enter Match Results</button>
+</div>
+
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+
+
+  <script>
+  function toggleStatus(btn) {
+    if (btn.classList.contains('upcoming')) {
+      btn.classList.remove('upcoming');
+      btn.classList.add('ongoing');
+      btn.innerHTML = 'Ongoing <i class="fa-solid fa-chevron-down"></i>';
+    } else {
+      btn.classList.remove('ongoing');
+      btn.classList.add('upcoming');
+      btn.innerHTML = 'Upcoming <i class="fa-solid fa-chevron-down"></i>';
+    }
+  }
+
+ 
+  // Toggle status
+  function toggleStatus(btn) {
+    if (btn.classList.contains('upcoming')) {
+      btn.classList.remove('upcoming');
+      btn.classList.add('ongoing');
+      btn.innerHTML = 'Ongoing <i class="fa-solid fa-chevron-down"></i>';
+    } else {
+      btn.classList.remove('ongoing');
+      btn.classList.add('upcoming');
+      btn.innerHTML = 'Upcoming <i class="fa-solid fa-chevron-down"></i>';
+    }
+  }
+
+  // Countdown Timer
+  let totalSeconds = 2 * 3600 + 14 * 60 + 13;
+
+  function updateTimer() {
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    document.getElementById('countdown').textContent =
+      String(hours).padStart(2, '0') + ':' +
+      String(minutes).padStart(2, '0') + ':' +
+      String(seconds).padStart(2, '0');
+
+    if (totalSeconds > 0) {
+      totalSeconds--;
+    }
+  }
+
+  setInterval(updateTimer, 1000);
+
+</script>
+
+
+</body>
+</html>

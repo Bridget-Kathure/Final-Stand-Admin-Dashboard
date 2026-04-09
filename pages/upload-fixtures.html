@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Final Stand - Upload Fixtures</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/component.css">
+</head>
+<body>
+
+  <div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar__logo">
+        <span>FINAL</span> <span>STAND</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="../index.html" class="nav-item active">
+          <span class="nav-icon"><i class="fa-solid fa-table-columns"></i></span> Overview
+        </a>
+        <a href="../pages/fixtures.html" class="nav-item">
+          <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span> Fixtures
+        </a>
+        <a href="../pages/seasons.html" class="nav-item">
+          <span class="nav-icon"><i class="fa-solid fa-trophy"></i></span> Seasons
+        </a>
+        <a href="../pages/results.html" class="nav-item">
+          <span class="nav-icon"><i class="fa-solid fa-clipboard-list"></i></span> Results
+        </a>
+        <a href="../pages/users.html" class="nav-item">
+          <span class="nav-icon"><i class="fa-solid fa-users"></i></span> Users
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- TOP BAR -->
+      <div class="topbar">
+        <h2 class="topbar__title">Welcome to Final Stand</h2>
+        <div class="topbar__right">
+          <span class="badge badge--active">Active</span>
+          <div class="topbar__user">
+            <i class="fa-solid fa-circle-user"></i>
+            <span>John Doe</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT AREA -->
+      <div class="content-area">
+
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+          <a href="../index.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+          </a>
+          <h1 class="page-title">Upload Fixtures</h1>
+          <button class="btn btn--gold btn--add" onclick="addFixtureRow()">
+            <i class="fa-solid fa-plus"></i> Add Fixture
+          </button>
+        </div>
+
+        <!-- FORM -->
+        <div class="form-grid">
+
+          <!-- Season Name -->
+          <div class="form-group">
+            <label class="form-label">Season Name</label>
+            <div class="form-select-wrapper">
+              <select class="form-select">
+                <option value="" disabled selected>EPL 2025/26</option>
+                <option>EPL 2025/26</option>
+                <option>EPL 2026/27</option>
+                <option>La Liga 2025/26</option>
+              </select>
+              <i class="fa-solid fa-chevron-down form-select__icon"></i>
+            </div>
+          </div>
+
+          <!-- Week -->
+          <div class="form-group">
+            <label class="form-label">Week</label>
+            <div class="form-select-wrapper">
+              <select class="form-select">
+                <option value="" disabled selected>1</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+              </select>
+              <i class="fa-solid fa-chevron-down form-select__icon"></i>
+            </div>
+          </div>
+
+          <!-- Fixtures Table -->
+          <div class="form-group">
+            <label class="form-label">Fixtures</label>
+            <div class="fixtures-upload-table">
+              <table class="fixtures-table">
+                <thead>
+                  <tr>
+                    <th class="gold-header">Home Team</th>
+                    <th class="gold-header">Away Team</th>
+                    <th class="gold-header">Date</th>
+                    <th class="gold-header">Time</th>
+                  </tr>
+                </thead>
+                <tbody id="fixturesBody">
+                  <tr>
+                    <td>
+                      <div class="form-select-wrapper">
+                        <select class="form-select form-select--inline">
+                          <option>Arsenal</option>
+                          <option>Man City</option>
+                          <option>Liverpool</option>
+                          <option>Chelsea</option>
+                          <option>Bayern Munich</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down form-select__icon"></i>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-select-wrapper">
+                        <select class="form-select form-select--inline">
+                          <option>Arsenal</option>
+                          <option>Man City</option>
+                          <option>Liverpool</option>
+                          <option>Chelsea</option>
+                          <option>Bayern Munich</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down form-select__icon"></i>
+                      </div>
+                    </td>
+                    <td><input type="text" class="form-input form-input--inline" value="17 Aug"></td>
+                    <td><input type="text" class="form-input form-input--inline" value="17:30"></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="form-select-wrapper">
+                        <select class="form-select form-select--inline">
+                          <option>Man City</option>
+                          <option>Arsenal</option>
+                          <option>Liverpool</option>
+                          <option>Chelsea</option>
+                          <option>Bayern Munich</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down form-select__icon"></i>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-select-wrapper">
+                        <select class="form-select form-select--inline">
+                          <option>Man City</option>
+                          <option>Arsenal</option>
+                          <option>Liverpool</option>
+                          <option>Chelsea</option>
+                          <option>Bayern Munich</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down form-select__icon"></i>
+                      </div>
+                    </td>
+                    <td><input type="text" class="form-input form-input--inline" value="17 Aug"></td>
+                    <td><input type="text" class="form-input form-input--inline" value="15:00"></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="form-select-wrapper">
+                        <select class="form-select form-select--inline">
+                          <option>Liverpool</option>
+                          <option>Arsenal</option>
+                          <option>Man City</option>
+                          <option>Chelsea</option>
+                          <option>Bayern Munich</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down form-select__icon"></i>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-select-wrapper">
+                        <select class="form-select form-select--inline">
+                          <option>Liverpool</option>
+                          <option>Arsenal</option>
+                          <option>Man City</option>
+                          <option>Chelsea</option>
+                          <option>Bayern Munich</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down form-select__icon"></i>
+                      </div>
+                    </td>
+                    <td><input type="text" class="form-input form-input--inline" value="18 Aug"></td>
+                    <td><input type="text" class="form-input form-input--inline" value="15:00"></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="form-select-wrapper">
+                        <select class="form-select form-select--inline">
+                          <option>Chelsea</option>
+                          <option>Arsenal</option>
+                          <option>Man City</option>
+                          <option>Liverpool</option>
+                          <option>Bayern Munich</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down form-select__icon"></i>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-select-wrapper">
+                        <select class="form-select form-select--inline">
+                          <option>Chelsea</option>
+                          <option>Arsenal</option>
+                          <option>Man City</option>
+                          <option>Liverpool</option>
+                          <option>Bayern Munich</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down form-select__icon"></i>
+                      </div>
+                    </td>
+                    <td><input type="text" class="form-input form-input--inline" value="19 Aug"></td>
+                    <td><input type="text" class="form-input form-input--inline" value="15:00"></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="form-select-wrapper">
+                        <select class="form-select form-select--inline">
+                          <option>Bayern Munich</option>
+                          <option>Arsenal</option>
+                          <option>Man City</option>
+                          <option>Liverpool</option>
+                          <option>Chelsea</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down form-select__icon"></i>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-select-wrapper">
+                        <select class="form-select form-select--inline">
+                          <option>Bayern Munich</option>
+                          <option>Arsenal</option>
+                          <option>Man City</option>
+                          <option>Liverpool</option>
+                          <option>Chelsea</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down form-select__icon"></i>
+                      </div>
+                    </td>
+                    <td><input type="text" class="form-input form-input--inline" value="22 Aug"></td>
+                    <td><input type="text" class="form-input form-input--inline" value="15:00"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- FORM FOOTER -->
+        <div class="form-footer">
+          <button class="btn btn--green btn--wide" onclick="showSuccess()">Save Fixtures</button>
+          <button class="btn btn--outline" onclick="window.location.href='../index.html'">Cancel</button>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal modal--success">
+      <i class="fa-solid fa-check success-icon"></i>
+      <p class="success-message">Fixtures uploaded Successfully</p>
+      <button class="btn btn--gold" onclick="goBack()">Go Back</button>
+    </div>
+  </div>
+
+  <script>
+    function showSuccess() {
+      document.getElementById('successModal').classList.add('active');
+    }
+
+    function goBack() {
+      document.getElementById('successModal').classList.remove('active');
+      window.location.href = '../index.html';
+    }
+
+    function addFixtureRow() {
+      const tbody = document.getElementById('fixturesBody');
+      const newRow = document.createElement('tr');
+      newRow.innerHTML = `
+        <td>
+          <div class="form-select-wrapper">
+            <select class="form-select form-select--inline">
+              <option>Arsenal</option>
+              <option>Man City</option>
+              <option>Liverpool</option>
+              <option>Chelsea</option>
+              <option>Bayern Munich</option>
+            </select>
+            <i class="fa-solid fa-chevron-down form-select__icon"></i>
+          </div>
+        </td>
+        <td>
+          <div class="form-select-wrapper">
+            <select class="form-select form-select--inline">
+              <option>Arsenal</option>
+              <option>Man City</option>
+              <option>Liverpool</option>
+              <option>Chelsea</option>
+              <option>Bayern Munich</option>
+            </select>
+            <i class="fa-solid fa-chevron-down form-select__icon"></i>
+          </div>
+        </td>
+        <td><input type="text" class="form-input form-input--inline" placeholder="DD Mon"></td>
+        <td><input type="text" class="form-input form-input--inline" placeholder="HH:MM"></td>
+      `;
+      tbody.appendChild(newRow);
+    }
+  </script>
+
+</body>
+</html>

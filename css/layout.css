@@ -1,0 +1,134 @@
+/* ================================
+   LAYOUT.CSS — Page Structure
+   ================================ */
+
+/* Dashboard Layout */
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- SIDEBAR ---- */
+.sidebar {
+  width: var(--sidebar-width);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  flex-shrink: 0;
+
+  /* Dark overlay for text visibility over background image */
+  background-color: rgba(2, 2, 2, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  /* White border separating sidebar from main content */
+border-right: 2px solid #FFFFFF;}
+
+/* Sidebar Logo */
+.sidebar__logo {
+  padding: 24px 16px;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: var(--color-white);
+}
+
+.sidebar__logo span:last-child {
+  color: var(--color-gold);
+}
+
+/* Sidebar Nav */
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+}
+
+/* Nav Item */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 24px;
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-white);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+/* Hover state */
+.nav-item:hover {
+  background-color: rgba(245, 199, 199, 0.08);
+}
+
+/* Active state — current page */
+.nav-item.active {
+  color: var(--color-gold);
+  background-color: var(--color-white);
+}
+
+/* Nav Icon */
+.nav-icon {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+}
+
+/* ---- MAIN CONTENT ---- */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  background-color: transparent;
+  padding: 16px;
+  height: 100vh;
+}
+/* Top Bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background-color: var(--color-white);
+  border-bottom: 1px solid #eeeeee;
+  margin-bottom: 24px;
+}
+/* White content area below topbar */
+.content-area {
+  background-color: var(--color-white);
+  border-radius: var(--radius);
+  padding: 8px;
+}
+
+.topbar__title {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-black);
+}
+
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar__user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-black);
+}
+
+.topbar__user i {
+  font-size: 20px;
+}
+

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Final Stand</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/component.css">
+</head>
+<body>
+
+  <div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar__logo">
+        <span>FINAL</span> <span>STAND</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="index.html" class="nav-item active">
+          <span class="nav-icon"><i class="fa-solid fa-table-columns"></i></span> Overview
+        </a>
+        <a href="pages/fixtures.html" class="nav-item">
+          <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span> Fixtures
+        </a>
+        <a href="pages/seasons.html" class="nav-item">
+          <span class="nav-icon"><i class="fa-solid fa-trophy"></i></span> Seasons
+        </a>
+        <a href="pages/results.html" class="nav-item">
+          <span class="nav-icon"><i class="fa-solid fa-clipboard-list"></i></span> Results
+        </a>
+        <a href="pages/users.html" class="nav-item">
+          <span class="nav-icon"><i class="fa-solid fa-users"></i></span> Users
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- TOP BAR -->
+      <div class="topbar">
+        <h2 class="topbar__title">Welcome to Final Stand</h2>
+        <div class="topbar__right">
+          <span class="badge badge--active">Active</span>
+          <div class="topbar__user">
+            <i class="fa-solid fa-circle-user"></i>
+            <span>John Doe</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT AREA -->
+      <div class="content-area">
+
+        <!-- STATS CARDS -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-card__label">Total Players Joined</span>
+            <span class="stat-card__value">12,038</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__label">Active Survivors</span>
+            <span class="stat-card__value">11,038</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__label">Eliminated Survivors</span>
+            <span class="stat-card__value">5,038</span>
+          </div>
+        </div>
+
+        <!-- SEASON SECTION -->
+        <div class="season-card">
+          <div class="season-card__header">
+            <div class="season-card__title">
+              <i class="fa-solid fa-trophy"></i>
+              <h2>EPL 2025/26</h2>
+            </div>
+            <button class="btn btn--gold" onclick="openModal()">+ Add</button>
+          </div>
+
+          <div class="season-card__dates">
+            <div class="season-date-box">
+              <span class="season-date-box__label">Start</span>
+              <span class="season-date-box__value">17 Aug 2025</span>
+            </div>
+            <div class="season-date-box">
+              <span class="season-date-box__label">End</span>
+              <span class="season-date-box__value">17 Aug 2025</span>
+            </div>
+            <div class="season-date-box">
+              <span class="season-date-box__label">Week</span>
+              <span class="season-date-box__value">17 Aug 2025</span>
+            </div>
+          </div>
+
+          <div class="season-card__footer">
+            <button class="btn btn--green">View Season</button>
+          </div>
+        </div>
+
+        <!-- THIS WEEKS FIXTURES -->
+        <div class="fixtures-section">
+          <h3 class="section-title">This Weeks Fixtures</h3>
+
+          <table class="fixtures-table">
+            <thead>
+              <tr>
+                <th>Fixture</th>
+                <th>Kick Off</th>
+                <th>Result</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fixture-team">
+                  <img src="images/arsenal.png" alt="Arsenal" class="team-logo">
+                  Arsenal vs Wolves
+                </td>
+                <td>15:00</td>
+                <td><span class="result-dash">—</span></td>
+                <td>
+                  <button class="status-btn upcoming" onclick="toggleStatus(this)">
+                    Upcoming <i class="fa-solid fa-chevron-down"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td class="fixture-team">
+                  <img src="images/wolves.png" alt="Wolves" class="team-logo">
+                  Wolves vs Mancity
+                </td>
+                <td>15:00</td>
+                <td><span class="result-dash">—</span></td>
+                <td>
+                  <button class="status-btn ongoing" onclick="toggleStatus(this)">
+                    Ongoing <i class="fa-solid fa-chevron-down"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td class="fixture-team">
+                  <img src="images/mancity.png" alt="Man City" class="team-logo">
+                  Man City vs Man U
+                </td>
+                <td>15:00</td>
+                <td><span class="result-dash">—</span></td>
+                <td>
+                  <button class="status-btn upcoming" onclick="toggleStatus(this)">
+                    Upcoming <i class="fa-solid fa-chevron-down"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- QUICK ACTIONS MODAL -->
+  <div class="modal-overlay" id="quickActionsModal">
+    <div class="modal">
+      <div class="modal__header">
+        <button class="modal__close" onclick="closeModal()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    <div class="modal__body">
+  <button class="modal-action-btn" onclick="closeModal(); window.location.href='pages/create-season.html'">
+    <i class="fa-solid fa-plus"></i> Create Season
+  </button>
+  <button class="modal-action-btn" onclick="closeModal(); window.location.href='pages/upload-fixtures.html'">
+    <i class="fa-solid fa-plus"></i> Upload Fixtures
+  </button>
+  <button class="modal-action-btn" onclick="closeModal(); window.location.href='pages/enter-results.html'">
+    <i class="fa-solid fa-plus"></i> Enter Results
+  </button>
+  <button class="modal-action-btn" onclick="closeModal(); window.location.href='pages/process-elimination.html'">
+    <i class="fa-solid fa-plus"></i> Process Elimination
+  </button>
+</div>
+    </div>
+  </div>
+
+  <script>
+    function toggleStatus(btn) {
+      if (btn.classList.contains('upcoming')) {
+        btn.classList.remove('upcoming');
+        btn.classList.add('ongoing');
+        btn.innerHTML = 'Ongoing <i class="fa-solid fa-chevron-down"></i>';
+      } else {
+        btn.classList.remove('ongoing');
+        btn.classList.add('upcoming');
+        btn.innerHTML = 'Upcoming <i class="fa-solid fa-chevron-down"></i>';
+      }
+    }
+
+    function openModal() {
+      document.getElementById('quickActionsModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('quickActionsModal').classList.remove('active');
+    }
+
+    document.getElementById('quickActionsModal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+  </script>
+
+</body>
+</html>
